@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aadi Computer Lab — NIELIT O-Level (R5.1), CCC &amp; ADCA Exam Portal</title>
+
+  <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Cpath d='M50 18L22 30l28 12 28-12-28-12z' fill='%23fff'/%3E%3Cpath d='M50 40L28 82h12l10-20 10 20h12L50 40z' fill='%23fff'/%3E%3C/svg%3E" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Devanagari', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased">
+
+  <!-- 1. LIVE EXAM NOTICE TICKER -->
+  <div class="bg-gradient-to-r from-indigo-700 via-purple-700 to-teal-600 text-white text-xs sm:text-sm py-2 overflow-hidden ticker-wrap no-print-cbt">
+    <div class="marquee-track flex items-center gap-10 font-semibold" id="noticeTickerTrack">
+      <span>📢 NIELIT O-Level (R5.1) &amp; CCC 2026 Exam Practice Batch Open at Aadi Computer Lab!</span>
+      <span>🔥 M4-R5.1 (IoT) Set 9 (Q.401–Q.450) Bilingual Hindi/English Mock Test Live Now!</span>
+      <span>🎓 Score 75%+ in CBT Mock Exam &amp; Download Instant Practice Certificate!</span>
+      <span>📢 NIELIT O-Level (R5.1) &amp; CCC 2026 Exam Practice Batch Open at Aadi Computer Lab!</span>
+      <span>🔥 M4-R5.1 (IoT) Set 9 (Q.401–Q.450) Bilingual Hindi/English Mock Test Live Now!</span>
+      <span>🎓 Score 75%+ in CBT Mock Exam &amp; Download Instant Practice Certificate!</span>
+    </div>
+  </div>
+
+  <!-- 2. STICKY GLASSMORPHISM NAVBAR -->
+  <header class="sticky top-0 z-40 glass-nav bg-white/85 dark:bg-slate-900/85 border-b border-slate-200/80 dark:border-slate-800/80 no-print-cbt">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-3">
+      <a href="#home" class="flex items-center gap-2.5 group">
+        <div class="brand-logo-box w-11 h-11 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm p-1 flex items-center justify-center overflow-hidden group-hover:scale-105 transition-transform"></div>
+        <div class="leading-tight">
+          <div class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">Aadi Computer Lab</div>
+          <div class="text-[10px] sm:text-[11px] font-bold text-indigo-600 dark:text-indigo-400 tracking-wide uppercase">O-Level • CCC • ADCA</div>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600 dark:text-slate-300">
+        <a href="#courses" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Courses</a>
+        <a href="#courseHub" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Course Hub</a>
+        <a href="#testseries" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Test Series</a>
+        <a href="#notes" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Notes (Hin/Eng)</a>
+        <a href="#notices" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Notices</a>
+        <a href="#contact" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="startCBTExam('ALL', 'Quick All-Course CBT Mock Test', 15)" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-teal-500/15 hover:bg-teal-500 text-teal-700 dark:text-teal-300 hover:text-white text-xs font-extrabold transition">
+          <i class="fa-solid fa-bolt"></i> Quick Mock
+        </button>
+
+        <button type="button" id="themeToggleBtn" onclick="toggleTheme()" title="Toggle Light/Dark Mode" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-amber-300 hover:scale-105 transition">
+          <i id="themeIcon" class="fa-solid fa-moon"></i>
+        </button>
+
+        <button type="button" onclick="openSideDrawer()" class="btn-glow inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-md">
+          <i class="fa-solid fa-bars"></i>
+          <span id="navProfileLabel" class="hidden sm:inline">Menu / Profile</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. HERO SECTION -->
+  <section id="home" class="relative overflow-hidden hero-grid pt-12 pb-16 sm:pt-16 sm:pb-24 no-print-cbt">
+    <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-indigo-500/20 blur-3xl orb-slow"></div>
+    <div class="pointer-events-none absolute bottom-0 -right-24 w-96 h-96 rounded-full bg-teal-500/20 blur-3xl orb-reverse"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 text-center lg:text-left anim-fade-up">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-xs sm:text-sm font-bold mb-5 shadow-sm">
+            <i class="fa-solid fa-sparkles text-teal-500 animate-pulse"></i>
+            Menhdawal's Premier NIELIT O-Level, CCC &amp; ADCA Portal
+          </div>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12]">
+            Master <span class="hero-gradient-text text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-teal-500 to-purple-600">O-Level, CCC</span> &amp; ADCA Exams
+          </h1>
+          <p class="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto lg:mx-0">
+            Practice with <strong>Real NIELIT CBT Exam Mode</strong>, live <strong>Hindi / English</strong> question toggle, 49 chapter-wise MCQs, Free &amp; Paid Study Notes, and auto-generated Practice Certificates.
+          </p>
+          <div class="mt-7 relative max-w-xl mx-auto lg:mx-0">
+            <div class="relative flex items-center">
+              <i class="fa-solid fa-magnifying-glass absolute left-4 text-slate-400"></i>
+              <input id="globalSearchInput" type="text" oninput="handleGlobalSearch(this.value)" placeholder="Search courses, chapters, IoT Set 9, Tally, Python, notes..." class="w-full pl-11 pr-20 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 shadow-lg shadow-indigo-500/5 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-indigo-500 transition" />
+              <button type="button" id="clearSearchBtn" onclick="clearGlobalSearch()" class="hidden absolute right-3 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-500 hover:text-rose-500">Clear</button>
+            </div>
+            <div id="globalSearchResults" class="hidden absolute left-0 right-0 mt-2 max-h-80 overflow-y-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl z-30 divide-y divide-slate-100 dark:divide-slate-800 text-left"></div>
+          </div>
+          <div class="mt-6 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+            <a href="#courses" class="btn-glow w-full sm:w-auto px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-indigo-600/25 flex items-center justify-center gap-2">
+              <span>Explore 6 Courses</span> <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+            <a href="#testseries" class="card-lift w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-white font-bold text-sm sm:text-base border border-slate-200 dark:border-slate-700 shadow-sm flex items-center justify-center gap-2">
+              <i class="fa-solid fa-stopwatch text-teal-600 dark:text-teal-400"></i>
+              <span>Mock Test</span>
+            </a>
+            <button type="button" onclick="openPdfNotesPicker()" class="card-lift w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-white font-bold text-sm sm:text-base border border-slate-200 dark:border-slate-700 shadow-sm flex items-center justify-center gap-2">
+              <i class="fa-solid fa-file-pdf text-rose-500"></i>
+              <span>PDF Notes</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 anim-fade-up" style="animation-delay: 0.14s;">
+          <div class="card-lift rounded-3xl bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-2xl">
+            <div class="flex items-center justify-between mb-5">
+              <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span> Live CBT Engine
+              </span>
+              <span class="text-xs font-bold text-slate-500 dark:text-slate-400">NIELIT R5.1 Updated</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3.5">
+              <div class="p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-100 dark:border-indigo-900">
+                <div class="text-2xl sm:text-3xl font-black text-indigo-600 dark:text-indigo-400">6</div>
+                <div class="text-xs font-bold text-slate-600 dark:text-slate-300 mt-1">Courses &amp; Modules</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-teal-50 dark:bg-teal-950/50 border border-teal-100 dark:border-teal-900">
+                <div class="text-2xl sm:text-3xl font-black text-teal-600 dark:text-teal-400">49</div>
+                <div class="text-xs font-bold text-slate-600 dark:text-slate-300 mt-1">Syllabus Chapters</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-purple-50 dark:bg-purple-950/50 border border-purple-100 dark:border-purple-900">
+                <div class="text-2xl sm:text-3xl font-black text-purple-600 dark:text-purple-400">Hin/Eng</div>
+                <div class="text-xs font-bold text-slate-600 dark:text-slate-300 mt-1">Bilingual CBT &amp; Notes</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-100 dark:border-amber-900">
+                <div class="text-2xl sm:text-3xl font-black text-amber-600 dark:text-amber-400">50+ Qs</div>
+                <div class="text-xs font-bold text-slate-600 dark:text-slate-300 mt-1">M4-R5 Set 9 Live</div>
+              </div>
+            </div>
+            <div class="mt-5 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-3">
+              <div class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">
+                <i class="fa-solid fa-award text-amber-500 mr-1.5"></i> Instant Certificate on 75%+ Score
+              </div>
+              <button type="button" onclick="startCBTExam('ALL', 'NIELIT Full CBT Mock Exam', 90)" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">Try Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. COURSES + 6-OPTION COURSE HUB -->
+  <section id="courses" class="py-16 sm:py-20 bg-white dark:bg-slate-950 border-t border-slate-200/70 dark:border-slate-800/70 no-print-cbt">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+        <span class="px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 text-xs font-extrabold uppercase tracking-wider">Interactive Curriculum</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Courses &amp; Modules</h2>
+        <p class="text-slate-600 dark:text-slate-400 mt-2 text-sm sm:text-base">Kisi bhi course ke <strong>Explore</strong> par click karein — andar Chapter-wise Notes, MCQ, Test Series, Mock Test, Book Paid, aur Paid Notes/MCQ turant open honge.</p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-2 mb-8 reveal">
+        <button type="button" data-filter="all" onclick="filterCourses('all')" class="course-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm transition">All (6)</button>
+        <button type="button" data-filter="olevel" onclick="filterCourses('olevel')" class="course-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">O-Level (4)</button>
+        <button type="button" data-filter="ccc" onclick="filterCourses('ccc')" class="course-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">CCC (1)</button>
+        <button type="button" data-filter="adca" onclick="filterCourses('adca')" class="course-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">ADCA (1)</button>
+      </div>
+      <div id="coursesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal"></div>
+
+      <div id="courseHub" class="mt-12 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden reveal">
+        <div class="p-6 sm:p-7 bg-gradient-to-r from-indigo-950 via-indigo-900 to-teal-900 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <span id="hubBadge" class="px-2.5 py-0.5 rounded-md bg-white/15 text-xs font-extrabold uppercase">M1-R5.1</span>
+              <span id="hubCount" class="px-2.5 py-0.5 rounded-md bg-teal-500/30 text-teal-200 text-xs font-bold">9 Chapters</span>
+            </div>
+            <h3 id="hubTitle" class="text-xl sm:text-2xl font-extrabold">Information Technology Tools and Network Basics</h3>
+          </div>
+          <button type="button" id="hubFullCbtBtn" class="btn-glow px-5 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2">
+            <i class="fa-solid fa-desktop"></i> Start Full CBT Mock (90m)
+          </button>
+        </div>
+        <div class="px-5 sm:px-6 pt-4 pb-3 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex flex-wrap gap-2">
+          <button type="button" data-hubtab="notes" onclick="switchCourseTab('notes')" class="hub-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-indigo-600 text-white shadow-sm"><i class="fa-solid fa-book-open"></i> Chapter-wise Notes</button>
+          <button type="button" data-hubtab="mcq" onclick="switchCourseTab('mcq')" class="hub-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"><i class="fa-solid fa-list-check"></i> Chapter-wise MCQ</button>
+          <button type="button" data-hubtab="testseries" onclick="switchCourseTab('testseries')" class="hub-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"><i class="fa-solid fa-file-pen"></i> Chapter-wise Test Series</button>
+          <button type="button" data-hubtab="mocktest" onclick="switchCourseTab('mocktest')" class="hub-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"><i class="fa-solid fa-stopwatch text-teal-600"></i> Mock Test</button>
+          <button type="button" data-hubtab="bookpaid" onclick="switchCourseTab('bookpaid')" class="hub-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"><i class="fa-solid fa-book-bookmark text-rose-500"></i> Book Paid</button>
+          <button type="button" data-hubtab="paid" onclick="switchCourseTab('paid')" class="hub-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"><i class="fa-solid fa-crown text-amber-500"></i> Paid Notes / MCQ</button>
+        </div>
+        <div id="hubContentGrid" class="p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ALL-COURSE MOCK TEST SERIES -->
+  <section id="testseries" class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-900/60 border-t border-slate-200/70 dark:border-slate-800/70 no-print-cbt">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+        <span class="px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 text-xs font-extrabold uppercase tracking-wider">Bilingual CBT Practice</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">All-Course Mock Test Series</h2>
+        <p class="text-slate-600 dark:text-slate-400 mt-2 text-sm sm:text-base">Live Hindi/English toggle, Previous / Next / Submit navigation, aur test ke baad Correct &amp; Wrong answers ka poora review.</p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-2 mb-8 reveal">
+        <button type="button" onclick="filterTestSeries('M1-R5.1', this)" class="ts-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">M1-R5.1</button>
+        <button type="button" onclick="filterTestSeries('M2-R5.1', this)" class="ts-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">M2-R5.1</button>
+        <button type="button" onclick="filterTestSeries('M3-R5.1', this)" class="ts-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">M3-R5.1</button>
+        <button type="button" onclick="filterTestSeries('M4-R5.1', this)" class="ts-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">M4-R5.1 (IoT)</button>
+        <button type="button" onclick="filterTestSeries('CCC', this)" class="ts-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">CCC</button>
+        <button type="button" onclick="filterTestSeries('ADCA', this)" class="ts-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">ADCA</button>
+        <button type="button" onclick="filterTestSeries('GK', this)" class="ts-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">GK</button>
+        <button type="button" onclick="filterTestSeries('GS', this)" class="ts-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">GS</button>
+        <button type="button" onclick="filterTestSeries('Hindi', this)" class="ts-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Hindi</button>
+        <button type="button" onclick="filterTestSeries('Reasoning', this)" class="ts-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Reasoning</button>
+      </div>
+      <div id="testSeriesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal"></div>
+    </div>
+  </section>
+
+  <!-- 6. NOTES LIBRARY -->
+  <section id="notes" class="py-16 sm:py-20 bg-white dark:bg-slate-950 border-t border-slate-200/70 dark:border-slate-800/70 no-print-cbt">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+        <span class="px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300 text-xs font-extrabold uppercase tracking-wider">Free &amp; Paid Study Material</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Hindi &amp; English Notes Library</h2>
+        <p class="text-slate-600 dark:text-slate-400 mt-2 text-sm sm:text-base">Free notes ko turant padhein aur Paid Exam Booster Packs ko UPI checkout se unlock karein.</p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-3 mb-8 reveal">
+        <select id="noteTypeFilter" onchange="renderNotes()" class="px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold">
+          <option value="all">All Types (Free &amp; Paid)</option>
+          <option value="free">Free Notes Only</option>
+          <option value="paid">Paid Premium Notes</option>
+        </select>
+        <select id="noteLangFilter" onchange="renderNotes()" class="px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold">
+          <option value="all">All Languages</option>
+          <option value="Hindi">Hindi Notes</option>
+          <option value="English">English Notes</option>
+        </select>
+        <select id="noteCourseFilter" onchange="renderNotes()" class="px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold">
+          <option value="all">All Courses</option>
+          <option value="M1-R5.1">M1-R5.1</option>
+          <option value="M2-R5.1">M2-R5.1</option>
+          <option value="M3-R5.1">M3-R5.1</option>
+          <option value="M4-R5.1">M4-R5.1</option>
+          <option value="CCC">CCC</option>
+          <option value="ADCA">ADCA</option>
+        </select>
+      </div>
+      <div id="notesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal"></div>
+    </div>
+  </section>
+
+  <!-- 7. NOTICE BOARD & WEEKLY LEADERBOARD -->
+  <section id="notices" class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-900/60 border-t border-slate-200/70 dark:border-slate-800/70 no-print-cbt">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-7 reveal">
+        <h3 class="text-2xl font-extrabold mb-5 flex items-center gap-2"><i class="fa-solid fa-bullhorn text-indigo-600"></i> Latest Exam Notice Board</h3>
+        <div id="noticeBoardList" class="space-y-3.5"></div>
+      </div>
+      <div class="lg:col-span-5 reveal">
+        <h3 class="text-2xl font-extrabold mb-5 flex items-center gap-2"><i class="fa-solid fa-trophy text-amber-500"></i> Weekly Top Scorers</h3>
+        <div id="leaderboardList" class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-md space-y-3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CONTACT -->
+  <section id="contact" class="py-16 sm:py-20 bg-white dark:bg-slate-950 border-t border-slate-200/70 dark:border-slate-800/70 no-print-cbt">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-5 reveal">
+        <span class="px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 text-xs font-extrabold uppercase">Institute Support</span>
+        <h2 class="text-3xl font-extrabold mt-2">Contact Aadi Computer Lab</h2>
+        <p class="text-slate-600 dark:text-slate-400 mt-2 text-sm">New batches, O-Level registration, CCC/ADCA admission ya Paid Notes support ke liye seedhe sampark karein.</p>
+        <div class="mt-6 space-y-3.5 text-sm">
+          <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><i class="fa-solid fa-user-tie text-indigo-600 mt-1"></i><div><div class="font-bold">Director</div><div class="text-slate-600 dark:text-slate-400">Adrsh</div></div></div>
+          <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><i class="fa-solid fa-location-dot text-teal-600 mt-1"></i><div><div class="font-bold">Address</div><div class="text-slate-600 dark:text-slate-400">Menhdawal, Sant Kabir Nagar, Uttar Pradesh</div></div></div>
+          <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><i class="fa-solid fa-phone text-emerald-600 mt-1"></i><div><div class="font-bold">Phone / WhatsApp</div><div class="text-slate-600 dark:text-slate-400">+91 98889 93597</div></div></div>
+          <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><i class="fa-solid fa-envelope text-purple-600 mt-1"></i><div><div class="font-bold">Official Gmail</div><div class="text-slate-600 dark:text-slate-400">aadicomputerlab@gmail.com</div></div></div>
+        </div>
+      </div>
+      <div class="lg:col-span-7 reveal">
+        <form onsubmit="handleContactSubmit(event)" class="rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-lg space-y-4">
+          <h3 class="text-xl font-extrabold">Send an Enquiry</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <input id="ctName" type="text" required placeholder="Your Full Name" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input id="ctMobile" type="tel" required pattern="[0-9]{10}" placeholder="10-Digit Mobile Number" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <select id="ctCourse" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold">
+            <option>O-Level (R5.1) Admission / Notes</option>
+            <option>CCC Exam Preparation</option>
+            <option>ADCA Complete Diploma</option>
+            <option>Paid Notes / Payment Support</option>
+          </select>
+          <textarea id="ctMsg" rows="3" required placeholder="Write your message or question..." class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          <button type="submit" class="btn-glow w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg"><i class="fa-solid fa-paper-plane mr-1.5"></i> Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. FOOTER -->
+  <footer class="bg-slate-900 text-slate-300 py-10 border-t border-slate-800 no-print-cbt">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="brand-logo-box w-11 h-11 rounded-xl bg-white p-1 flex items-center justify-center overflow-hidden"></div>
+        <div>
+          <div class="font-extrabold text-white text-base">Aadi Computer Lab</div>
+          <div class="text-xs text-slate-400">Menhdawal, Sant Kabir Nagar, Uttar Pradesh • Director: Adrsh</div>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-semibold">
+        <button type="button" onclick="openPolicy('privacy')" class="hover:text-white transition">Privacy Policy</button>
+        <button type="button" onclick="openPolicy('refund')" class="hover:text-white transition">Refund Policy</button>
+        <button type="button" onclick="openPolicy('terms')" class="hover:text-white transition">Terms &amp; Conditions</button>
+      </div>
+      <div class="text-xs text-slate-400">© 2026 Aadi Computer Lab. All Rights Reserved.</div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/919888993597?text=Hello%20Aadi%20Computer%20Lab!%20Mujhe%20O-Level%20/%20CCC%20/%20ADCA%20ke%20baare%20me%20jankari%20chahiye." target="_blank" rel="noopener" title="Chat on WhatsApp" class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-2xl flex items-center justify-center text-2xl hover:scale-110 transition-transform no-print-cbt">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- 10. SLIDE-OVER MENU & PROFILE DRAWER -->
+  <div id="drawerBackdrop" onclick="closeSideDrawer()" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden no-print-cbt"></div>
+  <aside id="sideDrawer" class="drawer-panel fixed top-0 right-0 z-50 w-full max-w-sm h-full bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-y-auto no-print-cbt">
+    <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="brand-logo-box w-9 h-9 rounded-lg bg-white border border-slate-200 p-0.5 flex items-center justify-center"></div>
+        <span class="font-extrabold text-sm">Menu &amp; Student Profile</span>
+      </div>
+      <button type="button" onclick="closeSideDrawer()" class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 hover:text-rose-500"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="p-5 space-y-6 flex-1">
+      <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+        <a href="#courses" onclick="closeSideDrawer()" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white transition"><i class="fa-solid fa-graduation-cap mr-1.5"></i>Courses</a>
+        <a href="#testseries" onclick="closeSideDrawer()" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white transition"><i class="fa-solid fa-file-pen mr-1.5"></i>Test Series</a>
+        <a href="#notes" onclick="closeSideDrawer()" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white transition"><i class="fa-solid fa-book mr-1.5"></i>Notes</a>
+        <button type="button" onclick="closeSideDrawer(); openAdminPinModal();" class="p-3 rounded-xl bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 hover:bg-amber-500 hover:text-white transition text-left"><i class="fa-solid fa-shield-halved mr-1.5"></i>Admin Panel</button>
+      </div>
+      <div id="drawerAuthSection">
+        <div class="flex gap-2 mb-4">
+          <button type="button" id="authTabSignup" onclick="switchAuthTab('signup')" class="flex-1 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">Create Profile</button>
+          <button type="button" id="authTabLogin" onclick="switchAuthTab('login')" class="flex-1 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Login</button>
+        </div>
+        <form id="signupForm" onsubmit="handleSignup(event)" class="space-y-3">
+          <input id="suName" type="text" required placeholder="Full Name" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+          <input id="suEmail" type="email" required placeholder="Gmail Address" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+          <input id="suMobile" type="tel" required pattern="[0-9]{10}" placeholder="10-Digit Mobile Number" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+          <div class="relative">
+            <input id="suPass" type="password" required minlength="4" placeholder="Create Password" class="w-full px-3.5 py-2.5 pr-14 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+            <button type="button" onclick="togglePassVisibility('suPass', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-indigo-600">Show</button>
+          </div>
+          <button type="submit" class="btn-glow w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">Create Student Profile</button>
+        </form>
+        <form id="loginForm" onsubmit="handleLogin(event)" class="hidden space-y-3">
+          <input id="liEmail" type="email" required placeholder="Gmail Address" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+          <div class="relative">
+            <input id="liPass" type="password" required placeholder="Password" class="w-full px-3.5 py-2.5 pr-14 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+            <button type="button" onclick="togglePassVisibility('liPass', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-indigo-600">Show</button>
+          </div>
+          <button type="submit" class="btn-glow w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">Login</button>
+        </form>
+      </div>
+      <div id="drawerProfileSection" class="hidden space-y-4">
+        <div class="p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800">
+          <div class="flex items-center gap-3">
+            <div id="profAvatar" class="w-12 h-12 rounded-full bg-indigo-600 text-white font-black text-lg flex items-center justify-center">A</div>
+            <div>
+              <div id="profName" class="font-extrabold text-sm">Student</div>
+              <div id="profEmail" class="text-xs text-slate-500 dark:text-slate-400"></div>
+              <div id="profMobile" class="text-xs text-slate-500 dark:text-slate-400"></div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 mt-4 text-center">
+            <div class="p-2 rounded-xl bg-white dark:bg-slate-900 text-xs font-bold">Tests: <span id="profTests" class="text-indigo-600">0</span></div>
+            <div class="p-2 rounded-xl bg-white dark:bg-slate-900 text-xs font-bold">Notes: <span id="profUnlocked" class="text-emerald-600">0</span></div>
+          </div>
+        </div>
+        <form id="editProfForm" onsubmit="handleEditProfile(event)" class="hidden space-y-2.5">
+          <input id="edName" type="text" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+          <input id="edMobile" type="tel" required pattern="[0-9]{10}" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+          <button type="submit" class="w-full py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Save Changes</button>
+        </form>
+        <div class="flex gap-2">
+          <button type="button" onclick="document.getElementById('editProfForm').classList.toggle('hidden')" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Edit Profile</button>
+          <button type="button" onclick="handleLogout()" class="flex-1 py-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 text-xs font-bold">Logout</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 11. REAL NIELIT CBT EXAM MODAL (UPGRADED WITH BOOKMARK, FONT SIZE, SHIMMER & PDF) -->
+  <div id="cbtModal" class="fixed inset-0 z-50 hidden bg-white dark:bg-slate-900 overflow-hidden">
+    <div class="w-full h-screen flex flex-col bg-white dark:bg-slate-900">
+      <div class="shrink-0 px-4 sm:px-6 py-3 bg-gradient-to-r from-indigo-900 via-indigo-800 to-slate-900 text-white flex flex-wrap items-center justify-between gap-2.5 shadow-md no-print-cbt">
+        <div>
+          <h3 id="cbtExamTitle" class="font-extrabold text-sm sm:text-lg">NIELIT CBT Exam</h3>
+          <div class="text-[11px] font-bold tracking-wider text-indigo-200 uppercase">Aadi Computer Lab • Bilingual CBT Engine</div>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <!-- Font Size Controls -->
+          <div class="inline-flex items-center rounded-lg bg-white/15 overflow-hidden">
+            <button type="button" onclick="changeCBTFont(-1)" title="Smaller text" class="px-2 py-1.5 text-xs font-bold hover:bg-white/25 transition">A-</button>
+            <button type="button" onclick="changeCBTFont(1)" title="Larger text" class="px-2 py-1.5 text-xs font-bold border-l border-white/20 hover:bg-white/25 transition">A+</button>
+          </div>
+          <button type="button" id="cbtLangBtn" onclick="toggleCBTLang()" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-extrabold transition">🌐 हिंदी / EN</button>
+          <button type="button" id="cbtFsBtn" onclick="toggleBrowserFullscreen()" title="Fullscreen" class="px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold transition"><i class="fa-solid fa-expand"></i></button>
+          <div id="cbtTimer" class="px-3 py-1.5 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-300 font-mono font-extrabold text-xs sm:text-sm">⏱ 40:00</div>
+          <button type="button" onclick="closeCBTExam()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-rose-600 flex items-center justify-center transition"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+
+      <!-- Live Shimmer Progress Bar -->
+      <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 shrink-0 no-print-cbt">
+        <div id="cbtProgressBar" class="h-full progress-shimmer transition-all duration-300" style="width:0%;"></div>
+      </div>
+
+      <div id="cbtActiveView" class="flex-1 min-h-0 flex flex-col lg:grid lg:grid-cols-12 overflow-y-auto lg:overflow-hidden">
+        <!-- Left Side: Question Panel -->
+        <div id="cbtQuestionPanel" class="lg:col-span-9 flex flex-col h-full p-4 sm:p-6 overflow-y-auto">
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="cbtQNum" class="px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold">Q 1 / 50</span>
+                <span id="cbtQBadge" class="hidden px-2.5 py-1 rounded-lg bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-xs font-bold"></span>
+                <button type="button" id="cbtBookmarkBtn" onclick="toggleCBTBookmark()" title="Bookmark Question (Key: B)" class="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300 hover:border-amber-400 hover:text-amber-500 transition flex items-center gap-1">
+                  <span id="cbtBookmarkIcon">☆</span> <span>Save</span>
+                </button>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="cbtCourseTag" class="text-xs font-bold text-slate-500 hidden sm:inline"></span>
+                <button type="button" id="togglePaletteBtn" onclick="toggleCBTPalette()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">
+                  👁 Show Palette
+                </button>
+              </div>
+            </div>
+
+            <div id="cbtQuestionCard" class="mt-5 mb-5">
+              <h4 id="cbtQuestionText" class="text-base sm:text-xl font-bold leading-relaxed whitespace-pre-line"></h4>
+              <pre id="cbtCodeBlock" class="hidden mt-3 p-4 rounded-xl bg-slate-950 text-emerald-300 text-xs sm:text-sm font-mono overflow-x-auto border border-slate-700"></pre>
+            </div>
+
+            <div id="cbtOptionsBox" class="space-y-3 max-w-4xl"></div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
+            <div class="flex items-center gap-2">
+              <button type="button" id="cbtPrevBtn" onclick="cbtPrev()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs sm:text-sm font-bold transition disabled:opacity-40">← Previous</button>
+              <button type="button" onclick="cbtClearOption()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition">Clear</button>
+              <span class="hidden md:inline text-[11px] text-slate-400 ml-2">Keys: <b>1–4</b> • <b>←/→</b> • <b>B</b> save</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="cbtMarkReview()" class="px-3.5 py-2.5 rounded-xl bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 text-xs font-bold hover:bg-purple-600 hover:text-white transition">Mark Review</button>
+              <button type="button" id="cbtNextBtn" onclick="cbtNext()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold transition">Save &amp; Next →</button>
+              <button type="button" onclick="submitCBTExam()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow transition">Submit Exam</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Question Palette -->
+        <div id="cbtPalettePanel" class="hidden lg:col-span-3 bg-slate-50 dark:bg-slate-800/60 border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-700 p-4 sm:p-5 flex-col overflow-y-auto">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="font-extrabold text-sm">Question Palette</h4>
+            <button type="button" onclick="toggleCBTPalette()" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 hover:bg-rose-200 text-xs font-bold">✕ Hide</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-[11px] font-semibold mb-4 pb-3 border-b border-slate-200 dark:border-slate-700">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span>Answered</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-purple-500 inline-block"></span>Review</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-indigo-600 inline-block"></span>Current</span>
+            <span class="flex items-center gap-1.5"><span class="text-amber-500 font-bold">★</span>Saved</span>
+          </div>
+          <div id="cbtPalette" class="grid grid-cols-6 sm:grid-cols-10 lg:grid-cols-5 gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Result Summary View -->
+      <div id="cbtResultView" class="hidden flex-1 overflow-y-auto p-6 sm:p-8">
+        <div class="max-w-5xl mx-auto space-y-6">
+          <div class="text-center">
+            <div class="text-xs font-extrabold tracking-widest uppercase text-indigo-600">Aadi Computer Lab</div>
+            <span class="inline-block mt-1 px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold">Exam Submitted Successfully</span>
+            <h3 id="resHeadline" class="text-2xl sm:text-3xl font-black mt-2">Your Scorecard</h3>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-center">
+            <div class="p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800"><div class="text-xs font-bold text-indigo-600">Score</div><div id="resScore" class="text-xl font-black mt-1">0/0</div></div>
+            <div class="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800"><div class="text-xs font-bold text-sky-600">Accuracy</div><div id="resPct" class="text-xl font-black mt-1">0%</div></div>
+            <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800"><div class="text-xs font-bold text-emerald-600">Correct</div><div id="resCorrect" class="text-xl font-black mt-1">0</div></div>
+            <div class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800"><div class="text-xs font-bold text-rose-600">Wrong</div><div id="resWrong" class="text-xl font-black mt-1">0</div></div>
+            <div class="col-span-2 sm:col-span-1 p-4 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-xs font-bold text-slate-500">Skipped</div><div id="resSkipped" class="text-xl font-black mt-1">0</div></div>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-2.5 no-print-cbt">
+            <button type="button" id="resCertBtn" onclick="openCertificateModal()" class="hidden px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-extrabold shadow"><i class="fa-solid fa-certificate mr-1.5"></i>Download Practice Certificate</button>
+            <button type="button" onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-bold shadow"><i class="fa-solid fa-file-pdf mr-1.5"></i>Download Summary PDF</button>
+            <button type="button" onclick="copyWrongQuestions()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold"><i class="fa-solid fa-copy mr-1.5"></i>Copy Wrong Questions</button>
+            <button type="button" onclick="restartCurrentCBT()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold"><i class="fa-solid fa-rotate-right mr-1.5"></i>Restart Test</button>
+            <button type="button" onclick="closeCBTExam()" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs sm:text-sm font-bold">Close</button>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-slate-200 dark:border-slate-800">
+            <h4 class="font-extrabold text-base">Detailed Answer Review</h4>
+            <div class="flex gap-2 no-print-cbt">
+              <button type="button" data-rev="all" onclick="renderReviewList('all')" class="rev-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">All</button>
+              <button type="button" data-rev="wrong" onclick="renderReviewList('wrong')" class="rev-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800">Wrong Only</button>
+              <button type="button" data-rev="correct" onclick="renderReviewList('correct')" class="rev-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800">Correct Only</button>
+              <button type="button" data-rev="saved" onclick="renderReviewList('saved')" class="rev-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800">★ Saved</button>
+            </div>
+          </div>
+
+          <div id="cbtReviewList" class="space-y-3.5 pb-6"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12. MODALS -->
+  <div id="noteReaderModal" oncontextmenu="return false;" ondragstart="return false;" onselectstart="return false;" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 no-print-view">
+    <div class="modal-pop w-full max-w-3xl bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 max-h-[92vh] flex flex-col">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <h3 id="readerTitle" class="font-extrabold text-base sm:text-lg">Study Notes</h3>
+          <span class="text-[11px] font-bold text-rose-600"><i class="fa-solid fa-shield-halved mr-1"></i> Strict View-Only (Download, Copy &amp; Print Blocked)</span>
+        </div>
+        <button type="button" onclick="closeModal('noteReaderModal')" class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-rose-500 text-lg"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="relative my-4 flex-1 overflow-y-auto rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 protected-view">
+        <div class="pdf-watermark" id="readerWatermarkGrid">
+          <span>AADI COMPUTER LAB</span><span>VIEW ONLY</span><span>AADI COMPUTER LAB</span><span>DO NOT SHARE</span>
+        </div>
+        <div id="readerBody" class="relative z-20 p-5 text-sm leading-relaxed whitespace-pre-line transition-all duration-200"></div>
+      </div>
+      <div class="flex items-center justify-between text-xs text-slate-500">
+        <span><i class="fa-solid fa-lock text-amber-500 mr-1"></i> Protected by Aadi Computer Lab</span>
+        <button type="button" onclick="closeModal('noteReaderModal')" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">Close Viewer</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 no-print-cbt">
+    <div class="modal-pop w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 text-center">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+        <h3 class="font-extrabold text-base">Unlock Premium Pack</h3>
+        <button type="button" onclick="closeModal('checkoutModal')" class="text-slate-400 hover:text-rose-500"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="my-5">
+        <p id="chkNoteTitle" class="font-bold text-sm"></p>
+        <p id="chkNotePrice" class="text-3xl font-black text-indigo-600 dark:text-indigo-400 mt-1">₹99</p>
+        <div class="mt-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+          <i class="fa-solid fa-qrcode text-5xl text-indigo-600"></i>
+          <p class="text-xs font-bold mt-2">Pay via UPI • WhatsApp Receipt to +91 98889 93597</p>
+        </div>
+      </div>
+      <div class="space-y-2.5">
+        <button type="button" onclick="completeDemoPayment()" class="btn-glow w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">Instant Demo Unlock</button>
+        <a id="chkWhatsAppLink" href="https://wa.me/919888993597" target="_blank" rel="noopener" class="block w-full py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-emerald-600">Send Payment Screenshot on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="certModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-pop w-full max-w-2xl bg-white text-slate-900 rounded-3xl border-8 border-double border-indigo-700 shadow-2xl p-8 text-center relative">
+      <button type="button" onclick="closeModal('certModal')" class="absolute top-4 right-4 text-slate-400 hover:text-rose-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+      <div class="brand-logo-box w-16 h-16 mx-auto mb-3 rounded-2xl border border-slate-200 p-1 flex items-center justify-center"></div>
+      <div class="text-xs font-extrabold tracking-widest uppercase text-indigo-700">Aadi Computer Lab • Menhdawal, Sant Kabir Nagar</div>
+      <h2 class="text-3xl font-black mt-2 text-slate-900">Certificate of Achievement</h2>
+      <p class="text-sm text-slate-600 mt-3">This is to certify that</p>
+      <div id="certStudentName" class="text-2xl font-extrabold text-indigo-700 my-2 border-b-2 border-indigo-200 inline-block px-6 pb-1">Student Name</div>
+      <p id="certDetails" class="text-sm text-slate-700 mt-2 max-w-lg mx-auto"></p>
+      <div class="mt-8 flex items-end justify-between text-xs font-bold text-slate-600 pt-4 border-t border-slate-200">
+        <div>Date: <span id="certDate"></span></div>
+        <div class="text-right"><div class="text-indigo-800 font-black text-sm">Adrsh</div><div>Director, Aadi Computer Lab</div></div>
+      </div>
+      <button type="button" onclick="window.print()" class="mt-6 px-6 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">🖨 Print / Save Certificate PDF</button>
+    </div>
+  </div>
+
+  <div id="adminPinModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 no-print-cbt">
+    <div class="modal-pop w-full max-w-sm bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 text-center">
+      <h3 class="font-extrabold text-lg mb-2">Owner Admin Access</h3>
+      <p class="text-xs text-slate-500 mb-4">Enter Admin PIN (Default Demo PIN: <strong>1234</strong>)</p>
+      <input id="adminPinInput" type="password" placeholder="Enter PIN" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center font-bold tracking-widest mb-4" />
+      <div class="flex gap-2">
+        <button type="button" onclick="closeModal('adminPinModal')" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Cancel</button>
+        <button type="button" onclick="verifyAdminPin()" class="flex-1 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="adminModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm overflow-y-auto p-4 no-print-cbt">
+    <div class="modal-pop max-w-2xl mx-auto my-6 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+        <h3 class="font-extrabold text-lg"><i class="fa-solid fa-shield-halved text-amber-500 mr-2"></i>Aadi Computer Lab — Admin Panel</h3>
+        <button type="button" onclick="closeModal('adminModal')" class="text-slate-400 hover:text-rose-500"><i class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+      <form onsubmit="adminAddNotice(event)" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 space-y-2.5">
+        <div class="font-bold text-xs uppercase text-indigo-600">Add Live Notice</div>
+        <input id="admNoticeText" required placeholder="e.g. O-Level July 2026 Exam Form Date Announced" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm" />
+        <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">Publish Notice</button>
+      </form>
+      <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 space-y-2.5">
+        <div class="font-bold text-xs uppercase text-teal-600">Update Brand Logo (PNG/JPG/SVG)</div>
+        <input type="file" accept="image/*" onchange="adminUploadLogo(event)" class="text-xs w-full" />
+        <button type="button" onclick="resetBrandLogo()" class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 text-xs font-bold">Reset Default Logo</button>
+      </div>
+      <form onsubmit="adminAddNote(event)" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 space-y-2.5">
+        <div class="font-bold text-xs uppercase text-amber-600">Add Free / Paid Study Note</div>
+        <div class="grid grid-cols-3 gap-2">
+          <select id="admNoteCourse" class="px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+            <option>M1-R5.1</option><option>M2-R5.1</option><option>M3-R5.1</option><option>M4-R5.1</option><option>CCC</option><option>ADCA</option>
+          </select>
+          <select id="admNoteLang" class="px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+            <option>Hindi</option><option>English</option>
+          </select>
+          <input id="admNotePrice" type="number" min="0" value="0" placeholder="Price (0=Free)" class="px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs" />
+        </div>
+        <input id="admNoteTitle" required placeholder="Note Title" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm" />
+        <textarea id="admNoteContent" required rows="3" placeholder="Note Content..." class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm"></textarea>
+        <button type="submit" class="px-4 py-2 rounded-xl bg-amber-500 text-white text-xs font-bold">Add Note to Portal</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="policyModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 no-print-cbt">
+    <div class="modal-pop w-full max-w-lg bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+        <h3 id="policyTitle" class="font-extrabold text-base">Policy</h3>
+        <button type="button" onclick="closeModal('policyModal')" class="text-slate-400 hover:text-rose-500"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <p id="policyBody" class="mt-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line"></p>
+    </div>
+  </div>
+
+  <div id="toastBox" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-5 py-3 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300 no-print-cbt"></div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
